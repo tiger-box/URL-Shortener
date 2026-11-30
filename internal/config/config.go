@@ -11,6 +11,7 @@ type Config struct {
 	HTTPAddr string
 	BaseURL  string
 	LogLevel slog.Level
+	DSN      string
 }
 
 func getEnv(key, defaultValue string) string {
@@ -64,6 +65,11 @@ func GetConfig() (*Config, error) {
 		return nil, err
 	}
 
+	dsn, err := getRequiredEnv("DB_DSN")
+	if err != nil {
+		return nil, err
+	}
+
 	lvl, err := getLogLevel()
 	if err != nil {
 		return nil, err
@@ -73,5 +79,6 @@ func GetConfig() (*Config, error) {
 		HTTPAddr: httpAddr,
 		BaseURL:  baseURL,
 		LogLevel: lvl,
+		DSN:      dsn,
 	}, nil
 }
