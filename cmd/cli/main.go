@@ -80,7 +80,4 @@ func main() {
 			fmt.Println("wrong number")
 		}
 	}
-
-	//fmt.Println(shortener.Urls)
-
 }

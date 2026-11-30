@@ -47,7 +47,7 @@ func main() {
 	}
 
 	serverErr := make(chan error, 1)
-	// Запускаем сервер на порту 8080
+
 	logger.Info("server starting", "addr", cfg.HTTPAddr)
 	go func() {
 		if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
